@@ -251,7 +251,14 @@
 
   const galleryGrid = document.getElementById("gallery-grid");
   if (galleryGrid) {
-    for (let index = 1; index <= 53; index += 1) {
+    let galleryLimit = 12;
+    let galleryFilter = "todos";
+    const renderGallery = () => {
+      galleryGrid.replaceChildren();
+      const indexes = galleryFilter === "recientes"
+        ? Array.from({ length: 12 }, (_, position) => 53 - position).reverse()
+        : Array.from({ length: 53 }, (_, position) => position + 1);
+      indexes.slice(0, galleryLimit).forEach((index) => {
       const number = String(index).padStart(2, "0");
       const link = document.createElement("a");
       link.className = "gallery-item";
@@ -267,7 +274,28 @@
       image.decoding = "async";
       link.append(image);
       galleryGrid.append(link);
-    }
+      });
+      const more = document.getElementById("gallery-more");
+      if (more) more.hidden = galleryLimit >= indexes.length;
+    };
+    renderGallery();
+    document.querySelectorAll("[data-gallery-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-gallery-filter]").forEach((other) => {
+          other.classList.remove("active");
+          other.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+        galleryFilter = button.dataset.galleryFilter;
+        galleryLimit = 12;
+        renderGallery();
+      });
+    });
+    document.getElementById("gallery-more")?.addEventListener("click", () => {
+      galleryLimit += 12;
+      renderGallery();
+    });
   }
 
   const processGrid = document.getElementById("process-grid");
@@ -372,4 +400,32 @@
       { name: "descripcion", label: "Descripción del trabajo" }
     ]
   });
+
+  const urgentMessage = "Hola, tengo una necesidad técnica urgente. ¿Podemos coordinar atención?";
+  ["urgency-wa-btn"].forEach((id) => {
+    const link = document.getElementById(id);
+    if (link) link.href = buildWaUrl(cfg.whatsapp, urgentMessage);
+  });
+
+  const revealElements = document.querySelectorAll(
+    ".section-head, .about-grid, .trust-grid, .urgency-card, .coverage-grid, .gallery-toolbar, .journal-grid"
+  );
+  revealElements.forEach((node) => node.classList.add("reveal"));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElements.forEach((node) => observer.observe(node));
+  } else {
+    revealElements.forEach((node) => node.classList.add("visible"));
+  }
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 })();
