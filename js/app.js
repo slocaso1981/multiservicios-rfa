@@ -249,6 +249,27 @@
   }
   renderServices("todos");
 
+  const galleryGrid = document.getElementById("gallery-grid");
+  if (galleryGrid) {
+    for (let index = 1; index <= 53; index += 1) {
+      const number = String(index).padStart(2, "0");
+      const link = document.createElement("a");
+      link.className = "gallery-item";
+      link.href = `./img/trabajos/trabajo-${number}.jpg`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `Abrir fotografía ${number} de trabajos realizados`);
+
+      const image = document.createElement("img");
+      image.src = link.href;
+      image.alt = `Registro fotográfico de un trabajo de Multiservicios RFA, imagen ${number}`;
+      image.loading = "lazy";
+      image.decoding = "async";
+      link.append(image);
+      galleryGrid.append(link);
+    }
+  }
+
   const processGrid = document.getElementById("process-grid");
   if (processGrid && Array.isArray(cfg.proceso)) {
     processGrid.replaceChildren();
