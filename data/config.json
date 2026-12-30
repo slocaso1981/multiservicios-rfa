@@ -16,7 +16,7 @@
       "facebook": "",
       "linkedin": ""
     },
-    "aviso_datos_ejemplo": true
+    "aviso_datos_ejemplo": false
   },
   "estadisticas": [
     { "valor": "5", "etiqueta": "Áreas técnicas especializadas" },
