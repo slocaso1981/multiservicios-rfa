@@ -8,8 +8,32 @@
   <meta http-equiv="Expires" content="0" />
   <title>Multiservicios RFA | Electricidad SEC, Gasfitería y Mantención</title>
   <meta name="description" content="Multiservicios RFA: electricidad SEC, gasfitería, termografía, climatización, construcción, CCTV y mantención técnica para hogares, comunidades y empresas." />
+  <meta name="theme-color" content="#0b192c" />
+  <link rel="canonical" href="https://slocaso1981.github.io/multiservicios-rfa/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="Multiservicios RFA" />
+  <meta property="og:title" content="Multiservicios RFA | Soluciones Técnicas" />
+  <meta property="og:description" content="Electricidad, gasfitería, climatización, construcción, CCTV y mantención para hogares, comunidades y empresas." />
+  <meta property="og:url" content="https://slocaso1981.github.io/multiservicios-rfa/" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261230-2" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-4" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Multiservicios RFA",
+      "url": "https://slocaso1981.github.io/multiservicios-rfa/",
+      "email": "mserv.eirl@gmail.com",
+      "telephone": "+56978599788",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Región Metropolitana, Chile"
+      },
+      "description": "Servicios de electricidad, gasfitería, climatización, construcción, CCTV y mantención técnica."
+    }
+  </script>
 </head>
 <body>
   <div id="sample-banner" class="sample-banner hidden">
@@ -26,7 +50,7 @@
         </div>
       </a>
 
-      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">☰</button>
 
       <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
@@ -138,22 +162,22 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="f-nombre">Nombre o empresa *</label>
-                  <input id="f-nombre" name="nombre" type="text" required minlength="2" maxlength="120" placeholder="Ej. Juan Pérez / Comunidad Edificio" />
+                  <input id="f-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Ej. Juan Pérez / Comunidad Edificio" />
                 </div>
 
                 <div class="field">
                   <label for="f-telefono">Teléfono / WhatsApp *</label>
-                  <input id="f-telefono" name="telefono" type="tel" required minlength="6" maxlength="32" placeholder="Ej. +56 9 1234 5678" />
+                  <input id="f-telefono" name="telefono" type="tel" inputmode="tel" required minlength="6" maxlength="32" pattern="[0-9+() -]{6,32}" autocomplete="tel" placeholder="Ej. +56 9 1234 5678" />
                 </div>
 
                 <div class="field">
                   <label for="f-correo">Correo electrónico (opcional)</label>
-                  <input id="f-correo" name="correo" type="email" maxlength="150" placeholder="tu@correo.cl" />
+                  <input id="f-correo" name="correo" type="email" maxlength="150" autocomplete="email" placeholder="tu@correo.cl" />
                 </div>
 
                 <div class="field">
                   <label for="f-comuna">Comuna / Ciudad *</label>
-                  <input id="f-comuna" name="comuna" type="text" required minlength="2" maxlength="100" placeholder="Ej. San Bernardo, Lo Prado, Santiago..." />
+                  <input id="f-comuna" name="comuna" type="text" required minlength="2" maxlength="100" autocomplete="address-level2" placeholder="Ej. San Bernardo, Lo Prado, Santiago..." />
                 </div>
 
                 <div class="field field-full">
@@ -247,6 +271,7 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="./js/app.js?v=20261230-3"></script>
+  <script src="./js/nav-menu.js?v=20261230-4"></script>
+  <script src="./js/app.js?v=20261230-4"></script>
 </body>
 </html>

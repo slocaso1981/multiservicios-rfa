@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Órdenes de trabajo | Personal RFA</title>
   <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261230-3" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-4" />
 </head>
 <body class="admin-body">
   <header class="site-header">
@@ -21,7 +21,8 @@
           <span class="brand-sub">Panel de órdenes</span>
         </div>
       </a>
-      <div class="nav-links">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">☰</button>
+      <div id="nav-links" class="nav-links">
         <a href="./orden-trabajo.html">Nueva orden</a>
         <a href="./">Ver sitio</a>
         <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Cerrar sesión</button>
@@ -82,7 +83,8 @@
     </div>
   </footer>
 
+  <script src="./js/nav-menu.js?v=20261230-4"></script>
   <script src="./js/supabase-config.js"></script>
-  <script src="./js/admin.js?v=20261230-3"></script>
+  <script src="./js/admin.js?v=20261230-4"></script>
 </body>
 </html>

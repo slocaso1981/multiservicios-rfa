@@ -33,9 +33,22 @@
   }
 
   const select = document.getElementById("ot-servicio");
-  select.insertAdjacentHTML("beforeend", services.map((service) =>
-    `<option value="${service.titulo}">${service.titulo}</option>`
-  ).join(""));
+  services.forEach((service) => {
+    const option = document.createElement("option");
+    option.value = service.titulo;
+    option.textContent = service.titulo;
+    select.append(option);
+  });
+  const requestedService = new URLSearchParams(window.location.search).get("servicio");
+  const preselected = services.find((service) => service.id === requestedService);
+  if (preselected) select.value = preselected.titulo;
+
+  const preferredDate = document.getElementById("ot-fecha");
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60_000)
+    .toISOString()
+    .slice(0, 10);
+  preferredDate.min = localToday;
 
   const phone = String(company.whatsapp || "56978599788").replace(/\D+/g, "");
   const contactUrl = `https://wa.me/${phone}?text=${encodeURIComponent(`Hola ${company.nombre}, necesito coordinar una orden de trabajo.`)}`;

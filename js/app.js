@@ -136,33 +136,60 @@
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   if (quickAreas && Array.isArray(cfg.areas)) {
-    quickAreas.innerHTML = cfg.areas.map((a) =>
-      `<button type="button" class="quick-area-btn" data-area="${a.id}"><strong>${a.nombre}</strong><span>${a.detalle || ""}</span></button>`
-    ).join("");
-    quickAreas.querySelectorAll(".quick-area-btn").forEach((btn) => {
+    quickAreas.replaceChildren();
+    cfg.areas.forEach((area) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quick-area-btn";
+      btn.dataset.area = area.id;
+      const name = document.createElement("strong");
+      name.textContent = area.nombre;
+      const detail = document.createElement("span");
+      detail.textContent = area.detalle || "";
+      btn.append(name, detail);
       btn.addEventListener("click", () => {
-        const service = cfg.servicios.find((item) => item.area === btn.dataset.area);
+        const service = cfg.servicios.find((item) => item.area === area.id);
         serviceSelects.forEach((select) => {
           if (service) select.value = service.titulo;
         });
         document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
       });
+      quickAreas.append(btn);
     });
   }
 
   if (Array.isArray(cfg.servicios)) {
     serviceSelects.forEach((select) => {
-      select.insertAdjacentHTML("beforeend", cfg.servicios.map((s) =>
-        `<option value="${s.titulo}">${s.titulo}</option>`
-      ).join(""));
+      cfg.servicios.forEach((service) => {
+        const option = document.createElement("option");
+        option.value = service.titulo;
+        option.textContent = service.titulo;
+        select.append(option);
+      });
+    });
+  }
+
+  const requestedService = new URLSearchParams(window.location.search).get("servicio");
+  if (requestedService) {
+    const requested = cfg.servicios.find((service) => service.area === requestedService);
+    serviceSelects.forEach((select) => {
+      if (requested) select.value = requested.titulo;
     });
   }
 
   const statsGrid = document.getElementById("stats-grid");
   if (statsGrid && Array.isArray(cfg.estadisticas)) {
-    statsGrid.innerHTML = cfg.estadisticas.map((s) =>
-      `<div class="stat-item"><strong>${s.valor}</strong><span>${s.etiqueta}</span></div>`
-    ).join("");
+    statsGrid.replaceChildren();
+    cfg.estadisticas.forEach((stat) => {
+      const item = document.createElement("div");
+      item.className = "stat-item";
+      const value = document.createElement("strong");
+      value.textContent = stat.valor;
+      const label = document.createElement("span");
+      label.textContent = stat.etiqueta;
+      item.append(value, label);
+      statsGrid.append(item);
+    });
   }
 
   const filterBar = document.getElementById("filter-bar");
@@ -172,7 +199,8 @@
     const list = areaFilter && areaFilter !== "todos"
       ? cfg.servicios.filter((s) => s.area === areaFilter)
       : cfg.servicios;
-    servicesGrid.innerHTML = list.map((s) => {
+    servicesGrid.replaceChildren();
+    list.forEach((service) => {
       const slugMap = {
         electricidad: "electricidad",
         gasfiteria: "gasfiteria-clima",
@@ -182,49 +210,75 @@
         "ti-cctv": "ti-cctv",
         "aseo-mantencion": "aseo-mantencion"
       };
-      const slug = slugMap[s.area] || s.area;
-      return `<article class="service-card">
-        <h3>${s.titulo}</h3>
-        <p>${s.descripcion}</p>
-        <a class="service-card-link" href="./servicios/${slug}.html">Ver servicio <span aria-hidden="true">→</span></a>
-      </article>`;
-    }).join("");
+      const slug = slugMap[service.area] || service.area;
+      const card = document.createElement("article");
+      card.className = "service-card";
+      const title = document.createElement("h3");
+      title.textContent = service.titulo;
+      const description = document.createElement("p");
+      description.textContent = service.descripcion;
+      const link = document.createElement("a");
+      link.className = "service-card-link";
+      link.href = `./servicios/${encodeURIComponent(slug)}.html`;
+      link.textContent = "Ver servicio →";
+      card.append(title, description, link);
+      servicesGrid.append(card);
+    });
   };
   if (filterBar && Array.isArray(cfg.areas)) {
     const btns = [{ id: "todos", nombre: "Todos" }, ...cfg.areas];
-    filterBar.innerHTML = btns.map((b, i) =>
-      `<button type="button" class="filter-btn ${i === 0 ? "active" : ""}" data-filter="${b.id}">${b.nombre}</button>`
-    ).join("");
-    filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+    filterBar.replaceChildren();
+    btns.forEach((area, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `filter-btn ${index === 0 ? "active" : ""}`;
+      btn.dataset.filter = area.id;
+      btn.textContent = area.nombre;
+      btn.setAttribute("aria-pressed", String(index === 0));
       btn.addEventListener("click", () => {
-        filterBar.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+        filterBar.querySelectorAll(".filter-btn").forEach((other) => {
+          other.classList.remove("active");
+          other.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
         renderServices(btn.dataset.filter);
       });
+      filterBar.append(btn);
     });
   }
   renderServices("todos");
 
   const processGrid = document.getElementById("process-grid");
   if (processGrid && Array.isArray(cfg.proceso)) {
-    processGrid.innerHTML = cfg.proceso.map((p) =>
-      `<article class="process-card"><span class="process-step">${p.paso}</span><h3>${p.titulo}</h3><p>${p.descripcion}</p></article>`
-    ).join("");
+    processGrid.replaceChildren();
+    cfg.proceso.forEach((step) => {
+      const card = document.createElement("article");
+      card.className = "process-card";
+      const number = document.createElement("span");
+      number.className = "process-step";
+      number.textContent = step.paso;
+      const title = document.createElement("h3");
+      title.textContent = step.titulo;
+      const description = document.createElement("p");
+      description.textContent = step.descripcion;
+      card.append(number, title, description);
+      processGrid.append(card);
+    });
   }
 
   const faqList = document.getElementById("faq-list");
   if (faqList && Array.isArray(cfg.preguntas)) {
-    faqList.innerHTML = cfg.preguntas.map((f) =>
-      `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`
-    ).join("");
-  }
-
-  const toggle = document.getElementById("nav-toggle");
-  const links = document.getElementById("nav-links");
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+    faqList.replaceChildren();
+    cfg.preguntas.forEach((faq) => {
+      const item = document.createElement("details");
+      item.className = "faq-item";
+      const question = document.createElement("summary");
+      question.textContent = faq.q;
+      const answer = document.createElement("p");
+      answer.textContent = faq.a;
+      item.append(question, answer);
+      faqList.append(item);
     });
   }
 
@@ -235,6 +289,7 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (document.getElementById("f-website")?.value) return;
       if (!form.checkValidity()) {
         form.reportValidity();
         return;

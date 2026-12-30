@@ -8,8 +8,16 @@
   <meta http-equiv="Expires" content="0" />
   <title>Orden de trabajo | Multiservicios RFA</title>
   <meta name="description" content="Solicita una orden de trabajo a Multiservicios RFA." />
+  <meta name="theme-color" content="#0b192c" />
+  <link rel="canonical" href="https://slocaso1981.github.io/multiservicios-rfa/orden-trabajo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="Multiservicios RFA" />
+  <meta property="og:title" content="Solicitar orden de trabajo | Multiservicios RFA" />
+  <meta property="og:description" content="Solicita un servicio técnico y coordina los detalles por WhatsApp." />
+  <meta property="og:url" content="https://slocaso1981.github.io/multiservicios-rfa/orden-trabajo.html" />
   <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261230-3" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-4" />
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +29,8 @@
           <span class="brand-sub">Orden de trabajo</span>
         </div>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
         <a href="./">Volver al sitio</a>
         <a href="./admin.html">Acceso personal</a>
       </nav>
@@ -62,7 +71,7 @@
               </div>
               <div class="field">
                 <label for="ot-telefono">Teléfono / WhatsApp *</label>
-                <input id="ot-telefono" name="telefono" type="tel" required minlength="6" maxlength="32" autocomplete="tel" />
+                <input id="ot-telefono" name="telefono" type="tel" inputmode="tel" required minlength="6" maxlength="32" pattern="[0-9+() -]{6,32}" autocomplete="tel" />
               </div>
               <div class="field">
                 <label for="ot-correo">Correo electrónico (opcional)</label>
@@ -111,7 +120,8 @@
     </div>
   </footer>
 
+  <script src="./js/nav-menu.js?v=20261230-4"></script>
   <script src="./js/supabase-config.js"></script>
-  <script src="./js/work-order.js?v=20261230-3"></script>
+  <script src="./js/work-order.js?v=20261230-4"></script>
 </body>
 </html>
