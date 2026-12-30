@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiservicios RFA | Soluciones Integrales y Mantención Técnica</title>
+  <meta name="description" content="Multiservicios RFA: mantención eléctrica, gasfitería, climatización, construcción, soporte técnico/CCTV y aseo industrial para hogares y empresas." />
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div id="sample-banner" class="sample-banner hidden">
+    Datos de contacto de ejemplo — edítalos en <code>data/config.json</code> y recarga la página.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#inicio" class="brand">
+        <img src="/static/img/logo.svg" alt="Logo Multiservicios RFA" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" id="nav-brand-name">Multiservicios RFA</span>
+          <span class="brand-sub">Soluciones Técnicas</span>
+        </div>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto" class="btn btn-primary btn-sm">Cotizar ahora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge" id="hero-badge">Atención residencial, comercial e industrial</span>
+          <h1>
+            <span id="hero-title-main">Multiservicios</span>
+            <span class="accent" id="hero-title-accent">RFA</span>:
+            confianza técnica en un solo lugar.
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            Ejecutamos trabajos de electricidad, gasfitería, climatización, construcción, soporte TI/CCTV y mantención general con respuesta rápida y garantía escrita.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
+            <a id="hero-wa-btn" href="#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Hablar por WhatsApp</a>
+          </div>
+          <div class="hero-checks">
+            <span>Atención a hogares y empresas</span>
+            <span>Presupuesto claro sin sorpresas</span>
+            <span>Garantía escrita</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Acceso rápido por área de servicio">
+          <h2>¿Qué necesitas resolver hoy?</h2>
+          <p>Selecciona un área para ir directo al formulario con el servicio preseleccionado.</p>
+          <div id="quick-areas" class="quick-areas"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Indicadores de servicio">
+      <div class="container stats-grid" id="stats-grid"></div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Nuestras áreas</span>
+          <h2>Servicios integrales con estándar profesional</h2>
+          <p>Centraliza tus proyectos y mantenciones en un solo equipo técnico multidisciplinario.</p>
+        </div>
+
+        <div id="filter-bar" class="filter-bar" role="tablist" aria-label="Filtrar servicios"></div>
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Metodología</span>
+          <h2>Cómo trabajamos en cada proyecto</h2>
+          <p>Un proceso transparente de principio a fin para asegurar plazos, orden y respaldo.</p>
+        </div>
+        <div id="process-grid" class="process-grid"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cotizaciones y contacto</span>
+          <h2>Solicita tu presupuesto</h2>
+          <p>Completa el formulario y recibirás un código de seguimiento al instante (además del enlace directo a WhatsApp).</p>
+        </div>
+
+        <div class="quote-layout">
+          <aside class="contact-card">
+            <h3>Contacto directo</h3>
+            <p>También puedes coordinar una visita técnica o consultar disponibilidad por teléfono, WhatsApp o correo.</p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-label">Teléfono / WhatsApp</span>
+                <span class="contact-value" id="contact-phone">+56 9 0000 0000</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Correo</span>
+                <span class="contact-value" id="contact-email">contacto@multiserviciosrfa.cl</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Cobertura</span>
+                <span class="contact-value" id="contact-coverage">Región Metropolitana y alrededores</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Horario</span>
+                <span class="contact-value" id="contact-hours">Lunes a sábado · 08:00 a 19:00 hrs</span>
+              </div>
+            </div>
+            <a id="contact-wa-btn" href="#contacto" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Escribir por WhatsApp</a>
+          </aside>
+
+          <div class="form-card">
+            <form id="quote-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-nombre">Nombre o empresa *</label>
+                  <input id="f-nombre" name="nombre" type="text" required minlength="2" maxlength="120" placeholder="Ej. Juan Pérez / Comercial Norte" />
+                </div>
+
+                <div class="field">
+                  <label for="f-telefono">Teléfono / WhatsApp *</label>
+                  <input id="f-telefono" name="telefono" type="tel" required minlength="6" maxlength="32" placeholder="Ej. +56 9 1234 5678" />
+                </div>
+
+                <div class="field">
+                  <label for="f-correo">Correo electrónico (opcional)</label>
+                  <input id="f-correo" name="correo" type="email" maxlength="150" placeholder="tu@correo.cl" />
+                </div>
+
+                <div class="field">
+                  <label for="f-comuna">Comuna / Ciudad *</label>
+                  <input id="f-comuna" name="comuna" type="text" required minlength="2" maxlength="100" placeholder="Ej. Providencia, Maipú..." />
+                </div>
+
+                <div class="field field-full">
+                  <label for="f-servicio">Servicio requerido *</label>
+                  <select id="f-servicio" name="servicio" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="f-tipo">Tipo de cliente</label>
+                  <select id="f-tipo" name="tipo_cliente">
+                    <option value="hogar">Hogar / Particular</option>
+                    <option value="empresa">Empresa / Local / Oficina</option>
+                    <option value="comunidad">Condominio / Comunidad</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="f-urgencia">Urgencia</label>
+                  <select id="f-urgencia" name="urgencia">
+                    <option value="normal">Normal (planificado)</option>
+                    <option value="pronto">Pronto (esta semana)</option>
+                    <option value="urgente">Urgente (requiere revisión rápida)</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label for="f-descripcion">Cuéntanos qué necesitas *</label>
+                  <textarea id="f-descripcion" name="descripcion" required minlength="8" maxlength="2000" placeholder="Describe brevemente el problema, equipo, medidas aproximadas o cantidad de puntos/cámaras..."></textarea>
+                </div>
+
+                <div class="hp-field" aria-hidden="true">
+                  <label for="f-website">Sitio web</label>
+                  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+              </div>
+
+              <button id="quote-submit" type="submit" class="btn btn-dark btn-block">Enviar solicitud de cotización</button>
+              <p class="form-note">Tus datos se utilizan exclusivamente para responder esta solicitud.</p>
+
+              <div id="form-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dudas comunes</span>
+          <h2>Preguntas frecuentes</h2>
+          <p>Información rápida antes de coordinar tu servicio.</p>
+        </div>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div id="footer-copy">© 2026 Multiservicios RFA. Todos los derechos reservados.</div>
+      <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Cotizaciones</a>
+        <a href="/admin">Panel administrador</a>
+      </div>
+    </div>
+  </footer>
+
+  <a id="wa-float" href="#contacto" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Contactar por WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

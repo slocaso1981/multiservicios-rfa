@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | Multiservicios RFA</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <img src="/static/img/logo.svg" alt="Logo Multiservicios RFA" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Multiservicios RFA</span>
+          <span class="brand-sub">Panel Administrador</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/">Ver sitio web</a>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="login-view" class="admin-login-wrap hidden">
+    <div class="admin-login-card">
+      <h1>Acceso Administrador</h1>
+      <p>Ingresa tu clave de administrador (configurada en <code>RFA_ADMIN_TOKEN</code> o generada en <code>data/.admin_token</code>).</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-token">Clave de administrador</label>
+          <input id="admin-token" name="token" type="password" required autocomplete="current-password" placeholder="Pega tu token aquí" />
+        </div>
+        <button type="submit" class="btn btn-dark btn-block">Ingresar al panel</button>
+        <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <main id="dashboard-view" class="admin-main hidden">
+    <div class="container">
+      <div class="admin-kpis" id="admin-kpis"></div>
+
+      <div class="admin-toolbar">
+        <div class="admin-filters">
+          <input id="search-input" type="search" placeholder="Buscar por código, nombre, teléfono, comuna o servicio..." />
+          <select id="status-filter" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="contactado">Contactado</option>
+            <option value="cotizado">Cotizado</option>
+            <option value="cerrado">Cerrado</option>
+          </select>
+        </div>
+        <div>
+          <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Actualizar</button>
+          <a href="/api/admin/export.csv" class="btn btn-primary btn-sm">Exportar CSV</a>
+        </div>
+      </div>
+
+      <div id="admin-list" class="quote-admin-list"></div>
+    </div>
+  </main>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

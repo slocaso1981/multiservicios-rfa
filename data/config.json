@@ -1,0 +1,134 @@
+{
+  "empresa": {
+    "nombre": "Multiservicios RFA",
+    "sigla": "RFA",
+    "eslogan": "Soluciones integrales para hogares, empresas e industria",
+    "descripcion": "Ejecutamos trabajos de electricidad, gasfitería, climatización, construcción, soporte TI/CCTV y mantención general con respuesta rápida, estándar técnico y garantía escrita.",
+    "badge_hero": "Atención residencial, comercial e industrial",
+    "whatsapp": "56978599788",
+    "telefono_visible": "+56 9 48616782",
+    "correo": "mserv.eirl@gmail.com",
+    "direccion": "Santiago, Chile (editable en data/config.json)",
+    "cobertura": "Región Metropolitana y alrededores",
+    "horario": "Lunes a sábado · 08:00 a 19:00 hrs (urgencias según disponibilidad)",
+    "redes": {
+      "instagram": "",
+      "facebook": "",
+      "linkedin": ""
+    },
+    "aviso_datos_ejemplo": true
+  },
+  "estadisticas": [
+    { "valor": "5", "etiqueta": "Áreas técnicas especializadas" },
+    { "valor": "24/48h", "etiqueta": "Respuesta promedio en visitas" },
+    { "valor": "100%", "etiqueta": "Presupuesto claro antes de iniciar" },
+    { "valor": "Garantía", "etiqueta": "Respaldo escrito en cada servicio" }
+  ],
+  "servicios": [
+    {
+      "id": "electricidad",
+      "titulo": "Mantención eléctrica y tableros",
+      "resumen": "Instalaciones domiciliarias e industriales, diagnóstico de fallas, iluminación y normalización de tableros.",
+      "icono": "bolt",
+      "etiquetas": ["Instalaciones", "Tableros", "Diagnóstico"],
+      "incluye": [
+        "Armado, rotulado y mantención de tableros eléctricos",
+        "Reparación de cortocircuitos, fugas y sobrecargas",
+        "Instalación de luminarias LED, enchufes y protecciones",
+        "Puesta a tierra y mantención preventiva de circuitos"
+      ]
+    },
+    {
+      "id": "gasfiteria-clima",
+      "titulo": "Gasfitería, climatización y refrigeración",
+      "resumen": "Reparación de filtraciones, redes de agua, mantención de aire acondicionado y equipos de frío.",
+      "icono": "thermo",
+      "etiquetas": ["Gasfitería", "Climatización", "Refrigeración"],
+      "incluye": [
+        "Detección y reparación de filtraciones y destapes",
+        "Instalación de artefactos sanitarios, griferías y calefón",
+        "Mantención e instalación de aire acondicionado split",
+        "Revisión técnica de equipos de refrigeración comercial"
+      ]
+    },
+    {
+      "id": "construccion",
+      "titulo": "Construcción, remodelación y pintura",
+      "resumen": "Obras menores y ampliaciones, tabiquería, pintura interior/exterior, terminaciones y carpintería.",
+      "icono": "hammer",
+      "etiquetas": ["Obras menores", "Pintura", "Carpintería"],
+      "incluye": [
+        "Remodelación de oficinas, locales y espacios residenciales",
+        "Tabiquería en yeso-cartón, cielos y revestimientos",
+        "Pintura interior, exterior y preparación de superficies",
+        "Carpintería funcional, muebles a medida y reparaciones"
+      ]
+    },
+    {
+      "id": "ti-cctv",
+      "titulo": "Soporte técnico, redes y cámaras CCTV",
+      "resumen": "Cableado estructurado, Wi-Fi estable, mantenimiento de equipos y videovigilancia IP/DVR.",
+      "icono": "shield",
+      "etiquetas": ["Redes", "CCTV", "Automatización"],
+      "incluye": [
+        "Instalación y configuración de cámaras CCTV IP y DVR/NVR",
+        "Cableado estructurado, racks y optimización Wi-Fi",
+        "Soporte preventivo y correctivo de PCs y notebooks",
+        "Automatización básica de portones, luces y sensores"
+      ]
+    },
+    {
+      "id": "aseo-mantencion",
+      "titulo": "Aseo industrial, jardinería y mantención",
+      "resumen": "Cuidado integral de instalaciones, limpieza técnica, áreas verdes y contratos de mantención general.",
+      "icono": "sparkles",
+      "etiquetas": ["Aseo industrial", "Jardinería", "Preventiva"],
+      "incluye": [
+        "Limpieza profunda post-obra, bodegas y oficinas",
+        "Mantención de áreas verdes, poda y riego básico",
+        "Reparaciones locativas y mantención general periódica",
+        "Planes mensuales a medida para empresas y condominios"
+      ]
+    }
+  ],
+  "proceso": [
+    {
+      "paso": "01",
+      "titulo": "Cuéntanos tu necesidad",
+      "descripcion": "Envía tu solicitud por el formulario o WhatsApp indicando el servicio y tu comuna."
+    },
+    {
+      "paso": "02",
+      "titulo": "Evaluación y presupuesto",
+      "descripcion": "Coordinamos visita o diagnóstico técnico y te entregamos un presupuesto claro y detallado."
+    },
+    {
+      "paso": "03",
+      "titulo": "Ejecución con estándar",
+      "descripcion": "Realizamos el trabajo en el plazo acordado, con orden, limpieza y materiales adecuados."
+    },
+    {
+      "paso": "04",
+      "titulo": "Entrega y garantía",
+      "descripcion": "Verificamos contigo el resultado final y respaldamos el trabajo con garantía escrita."
+    }
+  ],
+  "preguntas_frecuentes": [
+    {
+      "pregunta": "¿Trabajan tanto para casas como para empresas?",
+      "respuesta": "Sí. Atendemos clientes particulares, locales comerciales, oficinas, condominios e instalaciones industriales."
+    },
+    {
+      "pregunta": "¿Cómo se calcula el presupuesto?",
+      "respuesta": "Cada trabajo se cotiza según alcance, materiales y complejidad. Siempre enviamos el presupuesto para tu aprobación antes de comenzar."
+    },
+    {
+      "pregunta": "¿Los trabajos tienen garantía?",
+      "respuesta": "Sí, todos los servicios cuentan con respaldo sobre la mano de obra realizada; el plazo depende del tipo de trabajo."
+    },
+    {
+      "pregunta": "¿Pueden coordinar mantención mensual o integral?",
+      "respuesta": "Sí. Combinamos distintas áreas (electricidad, gasfitería, TI/CCTV, obras menores y aseo) en un solo proveedor y plan periódico."
+    }
+  ]
+}
