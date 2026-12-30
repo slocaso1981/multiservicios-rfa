@@ -6,37 +6,43 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Panel Administrador | Multiservicios RFA</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Órdenes de trabajo | Personal RFA</title>
   <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261230" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-3" />
 </head>
 <body class="admin-body">
   <header class="site-header">
     <div class="container nav-bar">
-      <a href="/" class="brand">
+      <a href="./" class="brand">
         <img src="./img/logo.svg" alt="Logo Multiservicios RFA" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-name">Multiservicios RFA</span>
-          <span class="brand-sub">Panel Administrador</span>
+          <span class="brand-sub">Panel de órdenes</span>
         </div>
       </a>
       <div class="nav-links">
-        <a href="/">Ver sitio web</a>
+        <a href="./orden-trabajo.html">Nueva orden</a>
+        <a href="./">Ver sitio</a>
         <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Cerrar sesión</button>
       </div>
     </div>
   </header>
 
-  <section id="login-view" class="admin-login-wrap hidden">
+  <section id="login-view" class="admin-login-wrap">
     <div class="admin-login-card">
-      <h1>Acceso Administrador</h1>
-      <p>Ingresa tu clave de administrador (configurada en <code>RFA_ADMIN_TOKEN</code> o generada en <code>data/.admin_token</code>).</p>
+      <h1>Acceso de personal</h1>
+      <p>Ingresa con la cuenta autorizada del CEO o técnico.</p>
       <form id="login-form">
         <div class="field">
-          <label for="admin-token">Clave de administrador</label>
-          <input id="admin-token" name="token" type="password" required autocomplete="current-password" placeholder="Pega tu token aquí" />
+          <label for="staff-email">Correo</label>
+          <input id="staff-email" name="email" type="email" required autocomplete="username" />
         </div>
-        <button type="submit" class="btn btn-dark btn-block">Ingresar al panel</button>
+        <div class="field">
+          <label for="staff-password">Contraseña</label>
+          <input id="staff-password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button id="login-submit" type="submit" class="btn btn-dark btn-block">Ingresar</button>
         <div id="login-error" class="alert alert-error hidden" role="alert"></div>
       </form>
     </div>
@@ -44,29 +50,39 @@
 
   <main id="dashboard-view" class="admin-main hidden">
     <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Acceso autorizado</span>
+        <h1>Órdenes de trabajo</h1>
+        <p id="staff-summary"></p>
+      </div>
+      <div id="dashboard-error" class="alert alert-error hidden" role="alert"></div>
       <div class="admin-kpis" id="admin-kpis"></div>
-
       <div class="admin-toolbar">
         <div class="admin-filters">
-          <input id="search-input" type="search" placeholder="Buscar por código, nombre, teléfono, comuna o servicio..." />
+          <input id="search-input" type="search" placeholder="Buscar por folio, cliente, dirección o servicio..." />
           <select id="status-filter" aria-label="Filtrar por estado">
             <option value="">Todos los estados</option>
             <option value="pendiente">Pendiente</option>
-            <option value="contactado">Contactado</option>
-            <option value="cotizado">Cotizado</option>
-            <option value="cerrado">Cerrado</option>
+            <option value="asignada">Asignada</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+            <option value="cancelada">Cancelada</option>
           </select>
         </div>
-        <div>
-          <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Actualizar</button>
-          <a href="/api/admin/export.csv" class="btn btn-primary btn-sm">Exportar CSV</a>
-        </div>
+        <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Actualizar</button>
       </div>
-
       <div id="admin-list" class="quote-admin-list"></div>
     </div>
   </main>
 
-  <script src="./js/admin.js?v=20261230"></script>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© 2026 Multiservicios RFA.</div>
+      <div class="footer-links"><a href="./">Inicio</a><a href="./orden-trabajo.html">Crear orden</a></div>
+    </div>
+  </footer>
+
+  <script src="./js/supabase-config.js"></script>
+  <script src="./js/admin.js?v=20261230-3"></script>
 </body>
 </html>

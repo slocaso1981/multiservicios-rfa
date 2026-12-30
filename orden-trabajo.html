@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Orden de trabajo | Multiservicios RFA</title>
+  <meta name="description" content="Solicita una orden de trabajo a Multiservicios RFA." />
+  <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-3" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./" class="brand">
+        <img src="./img/logo.svg" alt="Logo Multiservicios RFA" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Multiservicios RFA</span>
+          <span class="brand-sub">Orden de trabajo</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="./">Volver al sitio</a>
+        <a href="./admin.html">Acceso personal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Solicitud de servicio</span>
+        <h1>Crear orden de trabajo</h1>
+        <p>Completa los datos para enviar la solicitud. El equipo confirmará la asignación y fecha por WhatsApp.</p>
+      </div>
+
+      <div class="quote-layout">
+        <aside class="contact-card">
+          <h2>¿Qué pasa después?</h2>
+          <p>Cuando el panel esté conectado, la solicitud se guardará para revisión. También se abre WhatsApp con el resumen para que puedas enviarlo directamente.</p>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label">Confirmación</span>
+              <span class="contact-value">La fecha y la visita no quedan confirmadas hasta que nuestro equipo responda.</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-value" id="order-contact-phone">+56978599788</span>
+            </div>
+          </div>
+          <a id="order-wa-btn" href="https://wa.me/56978599788" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Consultar por WhatsApp</a>
+        </aside>
+
+        <div class="form-card">
+          <form id="work-order-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="ot-nombre">Nombre o empresa *</label>
+                <input id="ot-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="ot-telefono">Teléfono / WhatsApp *</label>
+                <input id="ot-telefono" name="telefono" type="tel" required minlength="6" maxlength="32" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="ot-correo">Correo electrónico (opcional)</label>
+                <input id="ot-correo" name="correo" type="email" maxlength="150" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="ot-fecha">Fecha preferida (opcional)</label>
+                <input id="ot-fecha" name="fecha_preferida" type="date" />
+              </div>
+              <div class="field field-full">
+                <label for="ot-direccion">Dirección del trabajo *</label>
+                <input id="ot-direccion" name="direccion" type="text" required minlength="4" maxlength="180" autocomplete="street-address" />
+              </div>
+              <div class="field">
+                <label for="ot-servicio">Servicio requerido *</label>
+                <select id="ot-servicio" name="servicio" required>
+                  <option value="" selected disabled>Selecciona un servicio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ot-cliente">Tipo de cliente</label>
+                <select id="ot-cliente" name="tipo_cliente">
+                  <option value="Hogar / Particular">Hogar / Particular</option>
+                  <option value="Empresa / Local / Oficina">Empresa / Local / Oficina</option>
+                  <option value="Condominio / Comunidad">Condominio / Comunidad</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="ot-descripcion">Descripción del trabajo *</label>
+                <textarea id="ot-descripcion" name="descripcion" required minlength="8" maxlength="2000"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark btn-block">Enviar orden de trabajo por WhatsApp</button>
+            <p class="form-note">La solicitud se guardará en el panel una vez conectado Supabase. Si todavía no está conectado, podrás enviar el resumen por WhatsApp.</p>
+            <div id="order-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© 2026 Multiservicios RFA. Todos los derechos reservados.</div>
+      <div class="footer-links"><a href="./">Inicio</a><a href="./admin.html">Acceso personal</a></div>
+    </div>
+  </footer>
+
+  <script src="./js/supabase-config.js"></script>
+  <script src="./js/work-order.js?v=20261230-3"></script>
+</body>
+</html>

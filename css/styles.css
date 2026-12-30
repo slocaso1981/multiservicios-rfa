@@ -1133,6 +1133,10 @@ a {
 }
 
 .status-pendiente { background: #fef3c7; color: #92400e; }
+.status-asignada { background: #dbeafe; color: #1e40af; }
+.status-en_progreso { background: #e0e7ff; color: #3730a3; }
+.status-completada { background: #dcfce7; color: #166534; }
+.status-cancelada { background: #fee2e2; color: #991b1b; }
 .status-contactado { background: #dbeafe; color: #1e40af; }
 .status-cotizado { background: #e0e7ff; color: #3730a3; }
 .status-cerrado { background: #dcfce7; color: #166534; }
