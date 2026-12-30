@@ -9,7 +9,7 @@
   <title>Multiservicios RFA | Electricidad SEC, Gasfitería y Mantención</title>
   <meta name="description" content="Multiservicios RFA: electricidad SEC, gasfitería, termografía, climatización, construcción, CCTV y mantención técnica para hogares, comunidades y empresas." />
   <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=20261230" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-2" />
 </head>
 <body>
   <div id="sample-banner" class="sample-banner hidden">
@@ -32,7 +32,8 @@
         <a href="#servicios">Servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="#contacto" class="btn btn-primary btn-sm">Cotizar ahora</a>
+        <a href="#presupuesto">Presupuestos</a>
+        <a href="#orden-trabajo" class="btn btn-primary btn-sm">Orden de trabajo</a>
       </nav>
     </div>
   </header>
@@ -51,7 +52,8 @@
             Ejecutamos trabajos de electricidad, gasfitería, climatización, construcción, soporte TI/CCTV y mantención general con respuesta rápida y garantía escrita.
           </p>
           <div class="hero-actions">
-            <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
+            <a href="#presupuesto" class="btn btn-primary">Solicitar presupuesto</a>
+            <a href="#orden-trabajo" class="btn btn-secondary">Crear orden de trabajo</a>
             <a id="hero-wa-btn" href="https://wa.me/56978599788" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Hablar por WhatsApp</a>
           </div>
           <div class="hero-checks">
@@ -100,9 +102,10 @@
     <section id="contacto" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Cotizaciones y contacto</span>
-          <h2>Solicita tu presupuesto</h2>
-          <p>Completa el formulario y recibirás un código de seguimiento al instante (además del enlace directo a WhatsApp).</p>
+          <span id="presupuesto" class="section-anchor" aria-hidden="true"></span>
+          <span class="eyebrow">Presupuestos</span>
+          <h2>Solicita un presupuesto</h2>
+          <p>Cuéntanos qué necesitas y enviaremos el detalle de tu solicitud a nuestro WhatsApp para preparar una cotización.</p>
         </div>
 
         <div class="quote-layout">
@@ -131,7 +134,7 @@
           </aside>
 
           <div class="form-card">
-            <form id="quote-form" novalidate>
+            <form id="quote-form">
               <div class="form-grid">
                 <div class="field">
                   <label for="f-nombre">Nombre o empresa *</label>
@@ -155,7 +158,9 @@
 
                 <div class="field field-full">
                   <label for="f-servicio">Servicio requerido *</label>
-                  <select id="f-servicio" name="servicio" required></select>
+                  <select id="f-servicio" name="servicio" required>
+                    <option value="" selected disabled>Selecciona un servicio</option>
+                  </select>
                 </div>
 
                 <div class="field">
@@ -187,10 +192,86 @@
                 </div>
               </div>
 
-              <button id="quote-submit" type="submit" class="btn btn-dark btn-block">Enviar solicitud de cotización</button>
-              <p class="form-note">Tus datos se utilizan exclusivamente para responder esta solicitud.</p>
+              <button id="quote-submit" type="submit" class="btn btn-dark btn-block">Enviar solicitud de presupuesto por WhatsApp</button>
+              <p class="form-note">Se abrirá WhatsApp con el detalle para que confirmes el envío. El presupuesto se prepara después de revisar tu solicitud.</p>
 
               <div id="form-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orden-trabajo" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Órdenes de trabajo</span>
+          <h2>Solicita una orden de trabajo</h2>
+          <p>Indica dónde y cuándo necesitas el servicio. Revisaremos la solicitud y confirmaremos la visita por WhatsApp.</p>
+        </div>
+
+        <div class="quote-layout">
+          <aside class="contact-card">
+            <h3>¿Cómo funciona?</h3>
+            <p>Completa los datos del trabajo y se abrirá WhatsApp con un folio y el resumen de la solicitud, listo para enviar.</p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-label">Importante</span>
+                <span class="contact-value">La orden queda pendiente de confirmación. La fecha y el servicio se coordinan directamente con nuestro equipo.</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Contacto</span>
+                <span class="contact-value" id="order-contact-phone">+56978599788</span>
+              </div>
+            </div>
+            <a id="order-wa-btn" href="https://wa.me/56978599788" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Consultar por WhatsApp</a>
+          </aside>
+
+          <div class="form-card">
+            <form id="work-order-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ot-nombre">Nombre o empresa *</label>
+                  <input id="ot-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Ej. Juan Pérez" />
+                </div>
+                <div class="field">
+                  <label for="ot-telefono">Teléfono / WhatsApp *</label>
+                  <input id="ot-telefono" name="telefono" type="tel" required minlength="6" maxlength="32" autocomplete="tel" placeholder="Ej. +56 9 1234 5678" />
+                </div>
+                <div class="field">
+                  <label for="ot-correo">Correo electrónico (opcional)</label>
+                  <input id="ot-correo" name="correo" type="email" maxlength="150" autocomplete="email" placeholder="tu@correo.cl" />
+                </div>
+                <div class="field">
+                  <label for="ot-fecha">Fecha preferida (opcional)</label>
+                  <input id="ot-fecha" name="fecha" type="date" />
+                </div>
+                <div class="field field-full">
+                  <label for="ot-direccion">Dirección del trabajo *</label>
+                  <input id="ot-direccion" name="direccion" type="text" required minlength="4" maxlength="180" autocomplete="street-address" placeholder="Calle, número, comuna y referencias" />
+                </div>
+                <div class="field">
+                  <label for="ot-servicio">Servicio requerido *</label>
+                  <select id="ot-servicio" name="servicio" required>
+                    <option value="" selected disabled>Selecciona un servicio</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ot-cliente">Tipo de cliente</label>
+                  <select id="ot-cliente" name="tipo_cliente">
+                    <option value="Hogar / Particular">Hogar / Particular</option>
+                    <option value="Empresa / Local / Oficina">Empresa / Local / Oficina</option>
+                    <option value="Condominio / Comunidad">Condominio / Comunidad</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="ot-descripcion">Descripción del trabajo *</label>
+                  <textarea id="ot-descripcion" name="descripcion" required minlength="8" maxlength="2000" placeholder="Describe el trabajo que necesitas, los equipos involucrados y cualquier detalle útil."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-dark btn-block">Enviar orden de trabajo por WhatsApp</button>
+              <p class="form-note">La solicitud no confirma una visita ni un precio hasta que nuestro equipo la revise y te contacte.</p>
+              <div id="order-feedback" class="alert hidden" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -214,7 +295,8 @@
       <div id="footer-copy">© 2026 Multiservicios RFA. Todos los derechos reservados.</div>
       <div class="footer-links">
         <a href="#servicios">Servicios</a>
-        <a href="#contacto">Cotizaciones</a>
+        <a href="#presupuesto">Presupuestos</a>
+        <a href="#orden-trabajo">Orden de trabajo</a>
         <a href="./admin.html">Panel administrador</a>
       </div>
     </div>
@@ -227,6 +309,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script src="./js/app.js?v=20261230"></script>
+  <script src="./js/app.js?v=20261230-2"></script>
 </body>
 </html>

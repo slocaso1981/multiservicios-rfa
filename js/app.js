@@ -120,9 +120,10 @@
   setText("contact-email", cfg.correo);
   setText("contact-coverage", cfg.cobertura);
   setText("contact-hours", cfg.horario);
+  setText("order-contact-phone", `+${String(cfg.whatsapp || "").replace(/\D+/g, "")}`);
 
   const waBase = buildWaUrl(cfg.whatsapp, `Hola ${cfg.empresa}, necesito cotizar un servicio técnico.`);
-  ["hero-wa-btn", "contact-wa-btn", "wa-float"].forEach((id) => {
+  ["hero-wa-btn", "contact-wa-btn", "order-wa-btn", "wa-float"].forEach((id) => {
     const a = document.getElementById(id);
     if (a) a.href = waBase;
   });
@@ -131,21 +132,30 @@
   if (banner && !cfg.mostrar_banner_ejemplo) banner.classList.add("hidden");
 
   const quickAreas = document.getElementById("quick-areas");
-  const selectSrv = document.getElementById("f-servicio");
+  const serviceSelects = ["f-servicio", "ot-servicio"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
   if (quickAreas && Array.isArray(cfg.areas)) {
     quickAreas.innerHTML = cfg.areas.map((a) =>
       `<button type="button" class="quick-area-btn" data-area="${a.id}"><strong>${a.nombre}</strong><span>${a.detalle || ""}</span></button>`
     ).join("");
     quickAreas.querySelectorAll(".quick-area-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (selectSrv) selectSrv.value = btn.dataset.area;
+        const service = cfg.servicios.find((item) => item.area === btn.dataset.area);
+        serviceSelects.forEach((select) => {
+          if (service) select.value = service.titulo;
+        });
         document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
       });
     });
   }
 
-  if (selectSrv && Array.isArray(cfg.servicios)) {
-    selectSrv.innerHTML = cfg.servicios.map((s) => `<option value="${s.titulo}">${s.titulo}</option>`).join("");
+  if (Array.isArray(cfg.servicios)) {
+    serviceSelects.forEach((select) => {
+      select.insertAdjacentHTML("beforeend", cfg.servicios.map((s) =>
+        `<option value="${s.titulo}">${s.titulo}</option>`
+      ).join(""));
+    });
   }
 
   const statsGrid = document.getElementById("stats-grid");
@@ -218,51 +228,72 @@
     });
   }
 
-  const form = document.getElementById("quote-form");
-  const feedback = document.getElementById("form-feedback");
-  if (form) {
+  const bindWhatsAppForm = (formId, feedbackId, { prefix, title, fields }) => {
+    const form = document.getElementById(formId);
+    const feedback = document.getElementById(feedbackId);
+    if (!form) return;
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const hp = document.getElementById("f-website")?.value;
-      if (hp) return;
-
-      const nombre = document.getElementById("f-nombre")?.value.trim() || "";
-      const telefono = document.getElementById("f-telefono")?.value.trim() || "";
-      const correo = document.getElementById("f-correo")?.value.trim() || "";
-      const comuna = document.getElementById("f-comuna")?.value.trim() || "";
-      const servicio = document.getElementById("f-servicio")?.value || "";
-      const tipo = document.getElementById("f-tipo")?.value || "";
-      const urgencia = document.getElementById("f-urgencia")?.value || "";
-      const descripcion = document.getElementById("f-descripcion")?.value.trim() || "";
-
-      if (nombre.length < 2 || telefono.length < 6 || comuna.length < 2 || descripcion.length < 8) {
-        if (feedback) {
-          feedback.className = "alert alert-error";
-          feedback.textContent = "Completa nombre, teléfono, comuna y descripción antes de enviar.";
-          feedback.classList.remove("hidden");
-        }
+      if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
 
-      const folio = `RFA-${Date.now().toString().slice(-6)}`;
-      const msg = [
-        `Solicitud de cotización (${folio}) - ${cfg.empresa}`,
-        `Nombre: ${nombre}`,
-        `Teléfono: ${telefono}`,
-        correo ? `Correo: ${correo}` : null,
-        `Comuna: ${comuna}`,
-        `Servicio: ${servicio}`,
-        `Tipo: ${tipo} | Urgencia: ${urgencia}`,
-        `Detalle: ${descripcion}`
-      ].filter(Boolean).join("\n");
+      const folio = `RFA-${prefix}-${Date.now().toString().slice(-6)}`;
+      const formData = new FormData(form);
+      const values = fields.map(({ name, label, optional = false }) => {
+        const value = String(formData.get(name) || "").trim();
+        return value || !optional ? `${label}: ${value}` : null;
+      }).filter(Boolean);
+      const msg = [`${title} (${folio}) - ${cfg.empresa}`, ...values].join("\n");
 
       const url = buildWaUrl(cfg.whatsapp, msg);
       if (feedback) {
         feedback.className = "alert alert-success";
-        feedback.innerHTML = `Folio <strong>${folio}</strong> listo. Si no se abrió WhatsApp, <a href="${url}" target="_blank" rel="noopener noreferrer">haz clic aquí</a>.`;
+        feedback.textContent = "";
+        const folioText = document.createElement("strong");
+        folioText.textContent = `Folio ${folio} listo. `;
+        feedback.append(folioText, "Si no se abrió WhatsApp, ");
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "haz clic aquí";
+        feedback.append(link, ".");
         feedback.classList.remove("hidden");
       }
       window.open(url, "_blank", "noopener,noreferrer");
     });
-  }
+  };
+
+  bindWhatsAppForm("quote-form", "form-feedback", {
+    prefix: "PRE",
+    title: "Solicitud de presupuesto",
+    fields: [
+      { name: "nombre", label: "Nombre" },
+      { name: "telefono", label: "Teléfono / WhatsApp" },
+      { name: "correo", label: "Correo", optional: true },
+      { name: "comuna", label: "Comuna / Ciudad" },
+      { name: "servicio", label: "Servicio" },
+      { name: "tipo_cliente", label: "Tipo de cliente" },
+      { name: "urgencia", label: "Urgencia" },
+      { name: "descripcion", label: "Detalle del presupuesto" }
+    ]
+  });
+
+  bindWhatsAppForm("work-order-form", "order-feedback", {
+    prefix: "OT",
+    title: "Solicitud de orden de trabajo (pendiente de confirmación)",
+    fields: [
+      { name: "nombre", label: "Nombre" },
+      { name: "telefono", label: "Teléfono / WhatsApp" },
+      { name: "correo", label: "Correo", optional: true },
+      { name: "direccion", label: "Dirección del trabajo" },
+      { name: "servicio", label: "Servicio" },
+      { name: "tipo_cliente", label: "Tipo de cliente" },
+      { name: "fecha", label: "Fecha preferida", optional: true },
+      { name: "descripcion", label: "Descripción del trabajo" }
+    ]
+  });
 })();

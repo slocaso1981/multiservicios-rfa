@@ -434,6 +434,11 @@ a {
   margin-bottom: 2.4rem;
 }
 
+.section-anchor {
+  display: block;
+  scroll-margin-top: 100px;
+}
+
 .eyebrow {
   display: inline-block;
   color: var(--amber-600);
