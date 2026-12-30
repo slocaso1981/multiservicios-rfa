@@ -1,355 +1,205 @@
-(() => {
-  "use strict";
-
-  const ICON_PATHS = {
-    bolt: ["M13 2L3 14h7l-1 8 10-12h-7l1-8z"],
-    thermo: [
-      "M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z",
+(async function () {
+  const FALLBACK_CONFIG = {
+    empresa: "Multiservicios RFA",
+    telefono: "948616782",
+    whatsapp: "56978599788",
+    correo: "mserv.eirl@gmail.com",
+    cobertura: "Región Metropolitana y alrededores",
+    horario: "Lunes a sábado · 08:00 a 19:00 hrs",
+    mostrar_banner_ejemplo: false,
+    hero: {
+      badge: "Atención residencial, comercial e industrial",
+      titulo_principal: "Multiservicios",
+      acento: "RFA",
+      bajada: "Electricidad SEC Clase D, gasfitería, termografía, climatización, construcción, CCTV y mantención técnica con respaldo."
+    },
+    estadisticas: [
+      { valor: "SEC D", etiqueta: "Instalación eléctrica" },
+      { valor: "24/7", etiqueta: "Coordinación WhatsApp" },
+      { valor: "RM", etiqueta: "Cobertura en Santiago" },
+      { valor: "Garantía", etiqueta: "Respaldo por escrito" }
     ],
-    hammer: [
-      "M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9",
-      "M17.64 15L22 10.64",
-      "M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91",
+    areas: [
+      { id: "electricidad", nombre: "Electricidad SEC", detalle: "Tableros, circuitos, diagnósticos y normativas" },
+      { id: "gasfiteria", nombre: "Gasfitería y termografía", detalle: "Detección no invasiva, matrices y calefont" },
+      { id: "cctv", nombre: "CCTV y soporte TI", detalle: "Cámaras, control de acceso y redes" },
+      { id: "construccion", nombre: "Construcción y mantención", detalle: "Metalcon, estructuras, edificios y comunidades" }
     ],
-    shield: [
-      "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
-      "M9 12l2 2 4-4",
+    servicios: [
+      { area: "electricidad", titulo: "Electricidad y tableros", descripcion: "Instalaciones, recambios de protecciones, canalizaciones y revisiones técnicas." },
+      { area: "gasfiteria", titulo: "Gasfitería y termografía", descripcion: "Ubicación de filtraciones sin romper de más, grifería y redes de agua." },
+      { area: "cctv", titulo: "CCTV y seguridad", descripcion: "Instalación y mantención de cámaras, DVR/NVR y citofonía." },
+      { area: "construccion", titulo: "Mantención de edificios", descripcion: "Soporte técnico para comunidades, salas de bombas y reparaciones menores." }
     ],
-    sparkles: [
-      "M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z",
-      "M19 3v4M21 5h-4",
+    proceso: [
+      { paso: "01", titulo: "Diagnóstico", descripcion: "Revisamos el requerimiento y coordinamos visita o evaluación técnica." },
+      { paso: "02", titulo: "Presupuesto claro", descripcion: "Detalle transparente de materiales, plazos y condiciones." },
+      { paso: "03", titulo: "Ejecución y cierre", descripcion: "Trabajo ordenado, pruebas de funcionamiento y comprobante." }
     ],
+    preguntas: [
+      { q: "¿Atienden comunidades y edificios?", a: "Sí, trabajamos con administraciones, locales comerciales y hogares en la Región Metropolitana." },
+      { q: "¿Cómo se agenda una cotización?", a: "Completa el formulario para abrir WhatsApp con el resumen o escríbenos directo al +56978599788." }
+    ]
   };
 
-  let state = {
-    services: [],
-    activeFilter: "todos",
+  function buildWaUrl(phone, text) {
+    const clean = String(phone || "56978599788").replace(/\D+/g, "");
+    const q = text ? `?text=${encodeURIComponent(text)}` : "";
+    return `https://wa.me/${clean}${q}`;
+  }
+
+  let cfg = FALLBACK_CONFIG;
+  try {
+    const res = await fetch("./data/config.json", { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      cfg = { ...FALLBACK_CONFIG, ...json };
+    }
+  } catch (_) {}
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
   };
 
-  function el(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined && text !== null) node.textContent = String(text);
-    return node;
-  }
+  setText("nav-brand-name", cfg.empresa);
+  setText("hero-badge", cfg.hero && cfg.hero.badge);
+  setText("hero-title-main", cfg.hero && cfg.hero.titulo_principal);
+  setText("hero-title-accent", cfg.hero && cfg.hero.acento);
+  setText("hero-lead", cfg.hero && cfg.hero.bajada);
+  setText("contact-phone", `${cfg.telefono} / +${String(cfg.whatsapp || "").replace(/\D+/g, "")}`);
+  setText("contact-email", cfg.correo);
+  setText("contact-coverage", cfg.cobertura);
+  setText("contact-hours", cfg.horario);
 
-  function makeIcon(iconKey) {
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-    const paths = ICON_PATHS[iconKey] || ICON_PATHS.bolt;
-    for (const d of paths) {
-      const p = document.createElementNS(svgNS, "path");
-      p.setAttribute("d", d);
-      svg.appendChild(p);
-    }
-    return svg;
-  }
+  const waBase = buildWaUrl(cfg.whatsapp, `Hola ${cfg.empresa}, necesito cotizar un servicio técnico.`);
+  ["hero-wa-btn", "contact-wa-btn", "wa-float"].forEach((id) => {
+    const a = document.getElementById(id);
+    if (a) a.href = waBase;
+  });
 
-  function buildWhatsAppUrl(rawPhone, text) {
-    const digits = String(rawPhone || "").replace(/\D+/g, "");
-    if (!digits) return "#contacto";
-    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-  }
+  const banner = document.getElementById("sample-banner");
+  if (banner && !cfg.mostrar_banner_ejemplo) banner.classList.add("hidden");
 
-  function selectServiceAndScroll(serviceTitle) {
-    const select = document.getElementById("f-servicio");
-    if (select) {
-      select.value = serviceTitle;
-    }
-    const target = document.getElementById("contacto");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-    const nameInput = document.getElementById("f-nombre");
-    if (nameInput) {
-      window.setTimeout(() => nameInput.focus(), 450);
-    }
-  }
-
-  function renderStats(stats) {
-    const grid = document.getElementById("stats-grid");
-    grid.replaceChildren();
-    for (const item of stats || []) {
-      const card = el("div", "stat-item");
-      card.appendChild(el("div", "stat-value", item.valor));
-      card.appendChild(el("div", "stat-label", item.etiqueta));
-      grid.appendChild(card);
-    }
-  }
-
-  function renderQuickAreas(services) {
-    const wrap = document.getElementById("quick-areas");
-    wrap.replaceChildren();
-    for (const svc of services || []) {
-      const btn = el("button", "quick-area-btn");
-      btn.type = "button";
-      btn.appendChild(el("span", "", svc.titulo));
-      btn.appendChild(el("span", "arrow", "→"));
-      btn.addEventListener("click", () => selectServiceAndScroll(svc.titulo));
-      wrap.appendChild(btn);
-    }
-  }
-
-  function renderFilterBar(services) {
-    const bar = document.getElementById("filter-bar");
-    bar.replaceChildren();
-    const options = [{ id: "todos", label: "Todos los servicios" }];
-    for (const svc of services) {
-      options.push({ id: svc.id, label: svc.etiquetas?.[0] || svc.titulo });
-    }
-
-    for (const opt of options) {
-      const btn = el(
-        "button",
-        `filter-btn${state.activeFilter === opt.id ? " active" : ""}`,
-        opt.label
-      );
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(state.activeFilter === opt.id));
+  const quickAreas = document.getElementById("quick-areas");
+  const selectSrv = document.getElementById("f-servicio");
+  if (quickAreas && Array.isArray(cfg.areas)) {
+    quickAreas.innerHTML = cfg.areas.map((a) =>
+      `<button type="button" class="quick-area-btn" data-area="${a.id}"><strong>${a.nombre}</strong><span>${a.detalle || ""}</span></button>`
+    ).join("");
+    quickAreas.querySelectorAll(".quick-area-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeFilter = opt.id;
-        renderFilterBar(state.services);
-        renderServices(state.services);
+        if (selectSrv) selectSrv.value = btn.dataset.area;
+        document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
       });
-      bar.appendChild(btn);
-    }
+    });
   }
 
-  function renderServices(services) {
-    const grid = document.getElementById("services-grid");
-    grid.replaceChildren();
-    const filtered =
-      state.activeFilter === "todos"
-        ? services
-        : services.filter((s) => s.id === state.activeFilter);
-
-    for (const svc of filtered) {
-      const card = el("article", "service-card");
-
-      const iconBox = el("div", "service-icon");
-      iconBox.appendChild(makeIcon(svc.icono));
-      card.appendChild(iconBox);
-
-      card.appendChild(el("h3", "", svc.titulo));
-      card.appendChild(el("p", "", svc.resumen));
-
-      if (Array.isArray(svc.incluye) && svc.incluye.length > 0) {
-        const ul = el("ul", "service-list");
-        for (const inc of svc.incluye) {
-          ul.appendChild(el("li", "", inc));
-        }
-        card.appendChild(ul);
-      }
-
-      if (Array.isArray(svc.etiquetas) && svc.etiquetas.length > 0) {
-        const tags = el("div", "service-tags");
-        for (const t of svc.etiquetas) {
-          tags.appendChild(el("span", "tag", t));
-        }
-        card.appendChild(tags);
-      }
-
-      const btn = el("button", "btn btn-outline btn-sm", "Cotizar este servicio");
-      btn.type = "button";
-      btn.addEventListener("click", () => selectServiceAndScroll(svc.titulo));
-      card.appendChild(btn);
-
-      grid.appendChild(card);
-    }
+  if (selectSrv && Array.isArray(cfg.servicios)) {
+    selectSrv.innerHTML = cfg.servicios.map((s) => `<option value="${s.titulo}">${s.titulo}</option>`).join("");
   }
 
-  function populateServiceSelect(services) {
-    const select = document.getElementById("f-servicio");
-    select.replaceChildren();
-    for (const svc of services) {
-      const opt = el("option", "", svc.titulo);
-      opt.value = svc.titulo;
-      select.appendChild(opt);
-    }
-    const extra = el("option", "", "Otro servicio / Mantención integral");
-    extra.value = "Otro servicio / Mantención integral";
-    select.appendChild(extra);
+  const statsGrid = document.getElementById("stats-grid");
+  if (statsGrid && Array.isArray(cfg.estadisticas)) {
+    statsGrid.innerHTML = cfg.estadisticas.map((s) =>
+      `<div class="stat-item"><strong>${s.valor}</strong><span>${s.etiqueta}</span></div>`
+    ).join("");
   }
 
-  function renderProcess(steps) {
-    const grid = document.getElementById("process-grid");
-    grid.replaceChildren();
-    for (const step of steps || []) {
-      const card = el("article", "process-card");
-      card.appendChild(el("span", "process-num", step.paso));
-      card.appendChild(el("h3", "", step.titulo));
-      card.appendChild(el("p", "", step.descripcion));
-      grid.appendChild(card);
-    }
+  const filterBar = document.getElementById("filter-bar");
+  const servicesGrid = document.getElementById("services-grid");
+  const renderServices = (areaFilter) => {
+    if (!servicesGrid || !Array.isArray(cfg.servicios)) return;
+    const list = areaFilter && areaFilter !== "todos"
+      ? cfg.servicios.filter((s) => s.area === areaFilter)
+      : cfg.servicios;
+    servicesGrid.innerHTML = list.map((s) =>
+      `<article class="service-card"><h3>${s.titulo}</h3><p>${s.descripcion}</p></article>`
+    ).join("");
+  };
+  if (filterBar && Array.isArray(cfg.areas)) {
+    const btns = [{ id: "todos", nombre: "Todos" }, ...cfg.areas];
+    filterBar.innerHTML = btns.map((b, i) =>
+      `<button type="button" class="filter-btn ${i === 0 ? "active" : ""}" data-filter="${b.id}">${b.nombre}</button>`
+    ).join("");
+    filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBar.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        renderServices(btn.dataset.filter);
+      });
+    });
+  }
+  renderServices("todos");
+
+  const processGrid = document.getElementById("process-grid");
+  if (processGrid && Array.isArray(cfg.proceso)) {
+    processGrid.innerHTML = cfg.proceso.map((p) =>
+      `<article class="process-card"><span class="process-step">${p.paso}</span><h3>${p.titulo}</h3><p>${p.descripcion}</p></article>`
+    ).join("");
   }
 
-  function renderFaqs(faqs) {
-    const list = document.getElementById("faq-list");
-    list.replaceChildren();
-    for (const faq of faqs || []) {
-      const details = el("details", "faq-item");
-      details.appendChild(el("summary", "", faq.pregunta));
-      details.appendChild(el("p", "", faq.respuesta));
-      list.appendChild(details);
-    }
+  const faqList = document.getElementById("faq-list");
+  if (faqList && Array.isArray(cfg.preguntas)) {
+    faqList.innerHTML = cfg.preguntas.map((f) =>
+      `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`
+    ).join("");
   }
 
-  function applyEmpresa(empresa) {
-    const nombre = empresa.nombre || "Multiservicios RFA";
-    document.title = `${nombre} | Soluciones Integrales`;
-    document.getElementById("nav-brand-name").textContent = nombre;
-    document.getElementById("hero-badge").textContent =
-      empresa.badge_hero || "Atención residencial, comercial e industrial";
-    document.getElementById("hero-lead").textContent =
-      empresa.descripcion || "";
-    document.getElementById("contact-phone").textContent =
-      empresa.telefono_visible || empresa.whatsapp || "";
-    document.getElementById("contact-email").textContent = empresa.correo || "";
-    document.getElementById("contact-coverage").textContent =
-      empresa.cobertura || "";
-    document.getElementById("contact-hours").textContent =
-      empresa.horario || "";
-    document.getElementById(
-      "footer-copy"
-    ).textContent = `© ${new Date().getFullYear()} ${nombre}. Todos los derechos reservados.`;
-
-    const waUrl = buildWhatsAppUrl(
-      empresa.whatsapp,
-      `Hola ${nombre}, quiero solicitar una cotización.`
-    );
-    for (const id of ["hero-wa-btn", "contact-wa-btn", "wa-float"]) {
-      const a = document.getElementById(id);
-      if (a) a.href = waUrl;
-    }
-
-    const banner = document.getElementById("sample-banner");
-    if (empresa.aviso_datos_ejemplo) {
-      banner.classList.remove("hidden");
-    } else {
-      banner.classList.add("hidden");
-    }
-  }
-
-  function showFeedback(type, message, whatsappUrl) {
-    const box = document.getElementById("form-feedback");
-    box.className = `alert ${type === "success" ? "alert-success" : "alert-error"}`;
-    box.replaceChildren();
-    box.appendChild(el("div", "", message));
-    if (whatsappUrl) {
-      const actions = el("div", "alert-actions");
-      const link = el("a", "btn btn-primary btn-sm", "Enviar también por WhatsApp");
-      link.href = whatsappUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      actions.appendChild(link);
-      box.appendChild(actions);
-    }
-  }
-
-  function setupMobileMenu() {
-    const toggle = document.getElementById("nav-toggle");
-    const links = document.getElementById("nav-links");
+  const toggle = document.getElementById("nav-toggle");
+  const links = document.getElementById("nav-links");
+  if (toggle && links) {
     toggle.addEventListener("click", () => {
       const open = links.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
-    for (const a of links.querySelectorAll("a")) {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    }
   }
 
-  function setupForm() {
-    const form = document.getElementById("quote-form");
-    const submitBtn = document.getElementById("quote-submit");
-
-    form.addEventListener("submit", async (e) => {
+  const form = document.getElementById("quote-form");
+  const feedback = document.getElementById("form-feedback");
+  if (form) {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      const hp = document.getElementById("f-website")?.value;
+      if (hp) return;
+
+      const nombre = document.getElementById("f-nombre")?.value.trim() || "";
+      const telefono = document.getElementById("f-telefono")?.value.trim() || "";
+      const correo = document.getElementById("f-correo")?.value.trim() || "";
+      const comuna = document.getElementById("f-comuna")?.value.trim() || "";
+      const servicio = document.getElementById("f-servicio")?.value || "";
+      const tipo = document.getElementById("f-tipo")?.value || "";
+      const urgencia = document.getElementById("f-urgencia")?.value || "";
+      const descripcion = document.getElementById("f-descripcion")?.value.trim() || "";
+
+      if (nombre.length < 2 || telefono.length < 6 || comuna.length < 2 || descripcion.length < 8) {
+        if (feedback) {
+          feedback.className = "alert alert-error";
+          feedback.textContent = "Completa nombre, teléfono, comuna y descripción antes de enviar.";
+          feedback.classList.remove("hidden");
+        }
         return;
       }
 
-      const payload = {
-        nombre: form.nombre.value.trim(),
-        telefono: form.telefono.value.trim(),
-        correo: form.correo.value.trim(),
-        comuna: form.comuna.value.trim(),
-        servicio: form.servicio.value,
-        tipo_cliente: form.tipo_cliente.value,
-        urgencia: form.urgencia.value,
-        descripcion: form.descripcion.value.trim(),
-        website: form.website.value,
-      };
+      const folio = `RFA-${Date.now().toString().slice(-6)}`;
+      const msg = [
+        `Solicitud de cotización (${folio}) - ${cfg.empresa}`,
+        `Nombre: ${nombre}`,
+        `Teléfono: ${telefono}`,
+        correo ? `Correo: ${correo}` : null,
+        `Comuna: ${comuna}`,
+        `Servicio: ${servicio}`,
+        `Tipo: ${tipo} | Urgencia: ${urgencia}`,
+        `Detalle: ${descripcion}`
+      ].filter(Boolean).join("\n");
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando solicitud...";
-
-      try {
-        const resp = await fetch("/api/cotizaciones", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          const detail = Array.isArray(data.detail)
-            ? data.detail.map((d) => d.msg).join(" ")
-            : data.detail || "Revisa los campos e inténtalo nuevamente.";
-          showFeedback("error", `No se pudo enviar: ${detail}`);
-          return;
-        }
-        showFeedback(
-          "success",
-          `¡Gracias! Registramos tu solicitud con el código ${data.codigo}. ${data.mensaje}`,
-          data.whatsapp_url
-        );
-        form.reset();
-      } catch {
-        showFeedback(
-          "error",
-          "Error de conexión con el servidor. Inténtalo nuevamente en unos segundos."
-        );
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar solicitud de cotización";
+      const url = buildWaUrl(cfg.whatsapp, msg);
+      if (feedback) {
+        feedback.className = "alert alert-success";
+        feedback.innerHTML = `Folio <strong>${folio}</strong> listo. Si no se abrió WhatsApp, <a href="${url}" target="_blank" rel="noopener noreferrer">haz clic aquí</a>.`;
+        feedback.classList.remove("hidden");
       }
+      window.open(url, "_blank", "noopener,noreferrer");
     });
   }
-
-  async function init() {
-    setupMobileMenu();
-    setupForm();
-    try {
-      const resp = await fetch("/api/config", { cache: "no-store" });
-      if (!resp.ok) throw new Error("No se pudo cargar config");
-      const cfg = await resp.json();
-      state.services = cfg.servicios || [];
-      applyEmpresa(cfg.empresa || {});
-      renderStats(cfg.estadisticas || []);
-      renderQuickAreas(state.services);
-      renderFilterBar(state.services);
-      renderServices(state.services);
-      populateServiceSelect(state.services);
-      renderProcess(cfg.proceso || []);
-      renderFaqs(cfg.preguntas_frecuentes || []);
-    } catch {
-      showFeedback(
-        "error",
-        "No se pudo cargar la configuración del sitio desde el servidor."
-      );
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", init);
 })();
