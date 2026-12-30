@@ -335,7 +335,8 @@
         if (!baseUrl || !config.anonKey) {
           throw new Error("El panel aún no está conectado a Supabase.");
         }
-        const redirectTo = new URL("./restablecer-contrasena.html", window.location.href).href;
+        const redirectTo =
+          "https://slocaso1981.github.io/multiservicios-rfa/restablecer-contrasena.html";
         const response = await fetch(
           `${baseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,
           {
