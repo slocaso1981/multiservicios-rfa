@@ -53,7 +53,56 @@
     const res = await fetch("./data/config.json", { cache: "no-store" });
     if (res.ok) {
       const json = await res.json();
-      cfg = { ...FALLBACK_CONFIG, ...json };
+      const company = json.empresa && typeof json.empresa === "object"
+        ? json.empresa
+        : {};
+      cfg = {
+        ...FALLBACK_CONFIG,
+        ...json,
+        empresa: company.nombre || (typeof json.empresa === "string" ? json.empresa : FALLBACK_CONFIG.empresa),
+        telefono: company.telefono_visible
+          ? company.telefono_visible.replace(/\D+/g, "").replace(/^56/, "")
+          : (json.telefono || FALLBACK_CONFIG.telefono),
+        whatsapp: company.whatsapp || json.whatsapp || FALLBACK_CONFIG.whatsapp,
+        correo: company.correo || json.correo || FALLBACK_CONFIG.correo,
+        cobertura: company.cobertura || json.cobertura || FALLBACK_CONFIG.cobertura,
+        horario: company.horario || json.horario || FALLBACK_CONFIG.horario,
+        mostrar_banner_ejemplo: company.aviso_datos_ejemplo === undefined
+          ? (json.mostrar_banner_ejemplo ?? FALLBACK_CONFIG.mostrar_banner_ejemplo)
+          : company.aviso_datos_ejemplo,
+        hero: {
+          badge: company.badge_hero || json.hero?.badge || FALLBACK_CONFIG.hero.badge,
+          titulo_principal: json.hero?.titulo_principal || FALLBACK_CONFIG.hero.titulo_principal,
+          acento: json.hero?.acento || FALLBACK_CONFIG.hero.acento,
+          bajada: company.descripcion || json.hero?.bajada || FALLBACK_CONFIG.hero.bajada
+        },
+        estadisticas: Array.isArray(json.estadisticas)
+          ? json.estadisticas
+          : FALLBACK_CONFIG.estadisticas,
+        areas: Array.isArray(json.servicios)
+          ? json.servicios.map((service) => ({
+              id: service.id || service.area,
+              nombre: service.titulo,
+              detalle: service.resumen || ""
+            }))
+          : (json.areas || FALLBACK_CONFIG.areas),
+        servicios: Array.isArray(json.servicios)
+          ? json.servicios.map((service) => ({
+              area: service.id || service.area,
+              titulo: service.titulo,
+              descripcion: service.resumen || service.descripcion || ""
+            }))
+          : (json.servicios || FALLBACK_CONFIG.servicios),
+        proceso: Array.isArray(json.proceso)
+          ? json.proceso
+          : FALLBACK_CONFIG.proceso,
+        preguntas: Array.isArray(json.preguntas_frecuentes)
+          ? json.preguntas_frecuentes.map((item) => ({
+              q: item.pregunta || item.q,
+              a: item.respuesta || item.a
+            }))
+          : (json.preguntas || FALLBACK_CONFIG.preguntas)
+      };
     }
   } catch (_) {}
 
