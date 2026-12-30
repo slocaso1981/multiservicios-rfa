@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slocaso1981.github.io/multiservicios-rfa/sitemap.xml
