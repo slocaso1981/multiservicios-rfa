@@ -302,7 +302,66 @@
   }
 
   async function init() {
-    document.getElementById("login-form").addEventListener("submit", async (event) => {
+    const loginForm = document.getElementById("login-form");
+    const recoveryForm = document.getElementById("recovery-form");
+    const recoveryEmail = document.getElementById("recovery-email");
+    const recoveryFeedback = document.getElementById("recovery-feedback");
+
+    document.getElementById("show-recovery").addEventListener("click", (event) => {
+      event.preventDefault();
+      recoveryEmail.value = document.getElementById("staff-email").value.trim();
+      loginForm.classList.add("hidden");
+      document.getElementById("show-recovery").classList.add("hidden");
+      recoveryForm.classList.remove("hidden");
+      recoveryEmail.focus();
+    });
+
+    document.getElementById("show-login").addEventListener("click", (event) => {
+      event.preventDefault();
+      recoveryForm.classList.add("hidden");
+      loginForm.classList.remove("hidden");
+      document.getElementById("show-recovery").classList.remove("hidden");
+      document.getElementById("staff-email").focus();
+    });
+
+    recoveryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!recoveryForm.reportValidity()) return;
+      const button = document.getElementById("recovery-submit");
+      button.disabled = true;
+      button.textContent = "Enviando...";
+      recoveryFeedback.classList.add("hidden");
+      try {
+        if (!baseUrl || !config.anonKey) {
+          throw new Error("El panel aún no está conectado a Supabase.");
+        }
+        const redirectTo = new URL("./restablecer-contrasena.html", window.location.href).href;
+        const response = await fetch(
+          `${baseUrl}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,
+          {
+            method: "POST",
+            headers: {
+              apikey: config.anonKey,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email: recoveryEmail.value.trim() }),
+            cache: "no-store"
+          }
+        );
+        if (!response.ok) throw new Error(await responseError(response));
+        recoveryFeedback.textContent =
+          "Si existe una cuenta con ese correo, recibirás un enlace para restablecer la contraseña. Revisa también spam.";
+        recoveryFeedback.className = "alert alert-success";
+      } catch (error) {
+        recoveryFeedback.textContent = `No se pudo solicitar la recuperación: ${error.message}`;
+        recoveryFeedback.className = "alert alert-error";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Enviar enlace de recuperación";
+      }
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       if (!form.reportValidity()) return;

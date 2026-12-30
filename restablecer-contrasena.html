@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Restablecer contraseña | Personal RFA</title>
+  <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261230-5" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./" class="brand">
+        <img src="./img/logo.svg" alt="Logo Multiservicios RFA" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Multiservicios RFA</span>
+          <span class="brand-sub">Panel de órdenes</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="admin-login-wrap">
+    <section class="admin-login-card">
+      <h1>Nueva contraseña</h1>
+      <p>Ingresa una contraseña nueva para tu cuenta del panel.</p>
+      <form id="password-form" class="hidden">
+        <div class="field">
+          <label for="new-password">Nueva contraseña</label>
+          <input id="new-password" name="password" type="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label for="confirm-password">Confirma la contraseña</label>
+          <input id="confirm-password" name="confirm-password" type="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <button id="password-submit" type="submit" class="btn btn-dark btn-block">Guardar nueva contraseña</button>
+      </form>
+      <div id="password-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+      <p id="login-link-wrap" class="form-note hidden"><a href="./admin.html">Volver al inicio de sesión</a></p>
+    </section>
+  </main>
+
+  <script src="./js/supabase-config.js"></script>
+  <script src="./js/reset-password.js?v=20261230-1"></script>
+</body>
+</html>

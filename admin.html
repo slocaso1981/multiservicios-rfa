@@ -46,6 +46,17 @@
         <button id="login-submit" type="submit" class="btn btn-dark btn-block">Ingresar</button>
         <div id="login-error" class="alert alert-error hidden" role="alert"></div>
       </form>
+      <p class="form-note"><a id="show-recovery" href="#recuperar">¿Olvidaste tu contraseña?</a></p>
+      <form id="recovery-form" class="hidden">
+        <p>Te enviaremos un enlace para restablecer la contraseña al correo de tu cuenta.</p>
+        <div class="field">
+          <label for="recovery-email">Correo de la cuenta</label>
+          <input id="recovery-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <button id="recovery-submit" type="submit" class="btn btn-dark btn-block">Enviar enlace de recuperación</button>
+        <div id="recovery-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+        <p class="form-note"><a id="show-login" href="#ingresar">Volver a iniciar sesión</a></p>
+      </form>
     </div>
   </section>
 
@@ -85,6 +96,6 @@
 
   <script src="./js/nav-menu.js?v=20261230-4"></script>
   <script src="./js/supabase-config.js"></script>
-  <script src="./js/admin.js?v=20261230-4"></script>
+  <script src="./js/admin.js?v=20261230-6"></script>
 </body>
 </html>
