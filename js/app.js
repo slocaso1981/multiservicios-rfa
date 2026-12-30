@@ -162,9 +162,23 @@
     const list = areaFilter && areaFilter !== "todos"
       ? cfg.servicios.filter((s) => s.area === areaFilter)
       : cfg.servicios;
-    servicesGrid.innerHTML = list.map((s) =>
-      `<article class="service-card"><h3>${s.titulo}</h3><p>${s.descripcion}</p></article>`
-    ).join("");
+    servicesGrid.innerHTML = list.map((s) => {
+      const slugMap = {
+        electricidad: "electricidad",
+        gasfiteria: "gasfiteria-clima",
+        cctv: "ti-cctv",
+        construccion: "construccion",
+        "gasfiteria-clima": "gasfiteria-clima",
+        "ti-cctv": "ti-cctv",
+        "aseo-mantencion": "aseo-mantencion"
+      };
+      const slug = slugMap[s.area] || s.area;
+      return `<article class="service-card">
+        <h3>${s.titulo}</h3>
+        <p>${s.descripcion}</p>
+        <a class="service-card-link" href="./servicios/${slug}.html">Ver servicio <span aria-hidden="true">→</span></a>
+      </article>`;
+    }).join("");
   };
   if (filterBar && Array.isArray(cfg.areas)) {
     const btns = [{ id: "todos", nombre: "Todos" }, ...cfg.areas];
